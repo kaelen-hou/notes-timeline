@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		22D5F0202F14E300004F8D26 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 22D5EFFC2F14E27B004F8D26 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 22D5F0032F14E27B004F8D26;
+			remoteInfo = NoteTimeline;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		22D5F0042F14E27B004F8D26 /* NoteTimeline.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NoteTimeline.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		22D5F01C2F14E300004F8D26 /* NoteTimelineTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NoteTimelineTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = NoteTimeline;
 			sourceTree = "<group>";
 		};
+		22D5F01D2F14E300004F8D26 /* NoteTimelineTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NoteTimelineTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		22D5F0012F14E27B004F8D26 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		22D5F0192F14E300004F8D26 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				22D5F0062F14E27B004F8D26 /* NoteTimeline */,
+				22D5F01D2F14E300004F8D26 /* NoteTimelineTests */,
 				22D5F0052F14E27B004F8D26 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				22D5F0042F14E27B004F8D26 /* NoteTimeline.app */,
+				22D5F01C2F14E300004F8D26 /* NoteTimelineTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = 22D5F0042F14E27B004F8D26 /* NoteTimeline.app */;
 			productType = "com.apple.product-type.application";
 		};
+		22D5F01B2F14E300004F8D26 /* NoteTimelineTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 22D5F0222F14E300004F8D26 /* Build configuration list for PBXNativeTarget "NoteTimelineTests" */;
+			buildPhases = (
+				22D5F0182F14E300004F8D26 /* Sources */,
+				22D5F0192F14E300004F8D26 /* Frameworks */,
+				22D5F01A2F14E300004F8D26 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				22D5F0212F14E300004F8D26 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				22D5F01D2F14E300004F8D26 /* NoteTimelineTests */,
+			);
+			name = NoteTimelineTests;
+			packageProductDependencies = (
+			);
+			productName = NoteTimelineTests;
+			productReference = 22D5F01C2F14E300004F8D26 /* NoteTimelineTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					22D5F0032F14E27B004F8D26 = {
 						CreatedOnToolsVersion = 26.2;
+					};
+					22D5F01B2F14E300004F8D26 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 22D5F0032F14E27B004F8D26;
 					};
 				};
 			};
@@ -100,12 +152,20 @@
 			projectRoot = "";
 			targets = (
 				22D5F0032F14E27B004F8D26 /* NoteTimeline */,
+				22D5F01B2F14E300004F8D26 /* NoteTimelineTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		22D5F0022F14E27B004F8D26 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		22D5F01A2F14E300004F8D26 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +182,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		22D5F0182F14E300004F8D26 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		22D5F0212F14E300004F8D26 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 22D5F0032F14E27B004F8D26 /* NoteTimeline */;
+			targetProxy = 22D5F0202F14E300004F8D26 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		22D5F00F2F14E27D004F8D26 /* Debug */ = {
@@ -329,6 +404,58 @@
 			};
 			name = Release;
 		};
+		22D5F0232F14E300004F8D26 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = R6W2DUVWG3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.w3ctech.NoteTimelineTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NoteTimeline.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NoteTimeline";
+				XROS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Debug;
+		};
+		22D5F0242F14E300004F8D26 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = R6W2DUVWG3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.w3ctech.NoteTimelineTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NoteTimeline.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NoteTimeline";
+				XROS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -346,6 +473,15 @@
 			buildConfigurations = (
 				22D5F0122F14E27D004F8D26 /* Debug */,
 				22D5F0132F14E27D004F8D26 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		22D5F0222F14E300004F8D26 /* Build configuration list for PBXNativeTarget "NoteTimelineTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				22D5F0232F14E300004F8D26 /* Debug */,
+				22D5F0242F14E300004F8D26 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
