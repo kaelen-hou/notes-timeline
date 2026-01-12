@@ -33,7 +33,8 @@ struct ImageGridView: View {
             let imageView = Image(uiImage: uiImage)
                 .resizable()
                 .aspectRatio(contentMode: .fill)
-                .frame(maxHeight: 200)
+                .frame(height: 160)
+                .frame(maxWidth: .infinity)
                 .clipped()
                 .cornerRadius(8)
 
@@ -52,32 +53,36 @@ struct ImageGridView: View {
                 imageCell(at: index)
             }
         }
-        .frame(height: 100)
+        .frame(height: 120)
+        .clipped()
     }
 
     @ViewBuilder
     private func imageCell(at index: Int) -> some View {
         if let uiImage = UIImage(data: imageData[index]) {
-            let cellView = ZStack(alignment: .bottomTrailing) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(maxWidth: .infinity)
-                    .clipped()
-                    .cornerRadius(6)
+            let cellView = GeometryReader { geo in
+                ZStack(alignment: .bottomTrailing) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                        .clipped()
 
-                if index == 2 && imageData.count > 3 {
-                    Text("+\(imageData.count - 3)")
-                        .font(.caption)
-                        .fontWeight(.medium)
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Color.black.opacity(0.6))
-                        .cornerRadius(4)
-                        .padding(4)
+                    if index == 2 && imageData.count > 3 {
+                        Text("+\(imageData.count - 3)")
+                            .font(.caption)
+                            .fontWeight(.medium)
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(Color.black.opacity(0.6))
+                            .cornerRadius(4)
+                            .padding(4)
+                    }
                 }
             }
+            .cornerRadius(6)
+            .clipped()
 
             if let onTap {
                 cellView.onTapGesture { onTap(index) }

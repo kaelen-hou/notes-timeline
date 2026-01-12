@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import UIKit
 
 enum AppearanceMode: String, CaseIterable {
     case system = "system"
@@ -61,10 +62,64 @@ enum ThemeColor: String, CaseIterable {
     }
 }
 
+enum AppIconStyle: String, CaseIterable {
+    case `default` = "Default"
+    case purple = "Purple"
+    case pink = "Pink"
+    case orange = "Orange"
+    case green = "Green"
+    case teal = "Teal"
+
+    var displayName: String {
+        switch self {
+        case .default: return "默认"
+        case .purple: return "紫色"
+        case .pink: return "粉色"
+        case .orange: return "橙色"
+        case .green: return "绿色"
+        case .teal: return "青色"
+        }
+    }
+
+    var iconName: String? {
+        switch self {
+        case .default: return nil
+        case .purple: return "Purple"
+        case .pink: return "Pink"
+        case .orange: return "Orange"
+        case .green: return "Green"
+        case .teal: return "Teal"
+        }
+    }
+
+    var previewColors: (Color, Color) {
+        switch self {
+        case .default: return (.blue, .purple)
+        case .purple: return (.purple, .pink)
+        case .pink: return (.pink, .orange)
+        case .orange: return (.orange, .yellow)
+        case .green: return (.green, .teal)
+        case .teal: return (.teal, .blue)
+        }
+    }
+
+    var themeColor: ThemeColor {
+        switch self {
+        case .default: return .blue
+        case .purple: return .purple
+        case .pink: return .pink
+        case .orange: return .orange
+        case .green: return .green
+        case .teal: return .teal
+        }
+    }
+}
+
 struct SettingsView: View {
     @AppStorage("appearanceMode") private var appearanceMode: String = AppearanceMode.system.rawValue
     @AppStorage("fontSize") private var fontSize: Double = 16
     @AppStorage("themeColor") private var themeColor: String = ThemeColor.blue.rawValue
+    @AppStorage("appIcon") private var selectedIcon: String = AppIconStyle.default.rawValue
 
     @Environment(\.modelContext) private var modelContext
     @State private var storageSize: String = "计算中..."
@@ -83,32 +138,23 @@ struct SettingsView: View {
                             Text(mode.displayName).tag(mode.rawValue)
                         }
                     }
+                }
 
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("主题色")
-                        HStack(spacing: 12) {
-                            ForEach(ThemeColor.allCases, id: \.rawValue) { theme in
-                                Circle()
-                                    .fill(theme.color)
-                                    .frame(width: 36, height: 36)
-                                    .overlay(
-                                        Circle()
-                                            .stroke(Color.primary, lineWidth: themeColor == theme.rawValue ? 2 : 0)
-                                            .padding(2)
-                                    )
-                                    .overlay(
-                                        Image(systemName: "checkmark")
-                                            .foregroundColor(.white)
-                                            .font(.custom("PingFangSC-Semibold", size: 12))
-                                            .opacity(themeColor == theme.rawValue ? 1 : 0)
-                                    )
-                                    .onTapGesture {
-                                        themeColor = theme.rawValue
-                                    }
+                // 主题（应用图标 + 主题色）
+                Section("主题") {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 16) {
+                            ForEach(AppIconStyle.allCases, id: \.rawValue) { style in
+                                AppIconPreview(
+                                    style: style,
+                                    isSelected: selectedIcon == style.rawValue
+                                ) {
+                                    changeAppIcon(to: style)
+                                }
                             }
                         }
+                        .padding(.vertical, 8)
                     }
-                    .padding(.vertical, 4)
                 }
 
                 // 字体设置
@@ -208,6 +254,74 @@ struct SettingsView: View {
         formatter.allowedUnits = [.useKB, .useMB, .useGB]
         formatter.countStyle = .file
         return formatter.string(fromByteCount: bytes)
+    }
+
+    private func changeAppIcon(to style: AppIconStyle) {
+        guard UIApplication.shared.supportsAlternateIcons else { return }
+        guard selectedIcon != style.rawValue else { return }
+
+        UIApplication.shared.setAlternateIconName(style.iconName) { error in
+            DispatchQueue.main.async {
+                if error == nil {
+                    selectedIcon = style.rawValue
+                    themeColor = style.themeColor.rawValue
+                }
+            }
+        }
+    }
+}
+
+// 应用图标预览组件
+struct AppIconPreview: View {
+    let style: AppIconStyle
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                // 渐变圆角矩形预览
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(
+                        LinearGradient(
+                            colors: [style.previewColors.0, style.previewColors.1],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 60, height: 60)
+                    .overlay(
+                        // 简化的图标内容
+                        VStack(spacing: 2) {
+                            Circle()
+                                .stroke(Color.white, lineWidth: 2)
+                                .frame(width: 24, height: 24)
+                            RoundedRectangle(cornerRadius: 1)
+                                .fill(Color.white)
+                                .frame(width: 20, height: 3)
+                        }
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14)
+                            .stroke(Color.primary, lineWidth: isSelected ? 2 : 0)
+                            .padding(-2)
+                    )
+                    .overlay(
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundColor(.white)
+                            .font(.system(size: 16))
+                            .background(Circle().fill(Color.accentColor).padding(-2))
+                            .offset(x: 20, y: -20)
+                            .opacity(isSelected ? 1 : 0)
+                    )
+                    .clipped()
+
+                Text(style.displayName)
+                    .font(.caption)
+                    .foregroundColor(isSelected ? .primary : .secondary)
+            }
+        }
+        .buttonStyle(.plain)
     }
 }
 
