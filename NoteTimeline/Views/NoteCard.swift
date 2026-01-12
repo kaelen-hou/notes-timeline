@@ -1,0 +1,110 @@
+//
+//  NoteCard.swift
+//  NoteTimeline
+//
+//  Created by sam on 2026/1/12.
+//
+
+import SwiftUI
+import SwiftData
+
+struct NoteCard: View {
+    let note: Note
+    let onTagTap: ((Tag) -> Void)?
+
+    private let dateFormatter = RelativeDateFormatter()
+
+    init(note: Note, onTagTap: ((Tag) -> Void)? = nil) {
+        self.note = note
+        self.onTagTap = onTagTap
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            // 时间
+            Text(dateFormatter.string(from: note.createdAt))
+                .font(.caption)
+                .foregroundColor(.secondary)
+
+            // 内容
+            if !note.content.isEmpty {
+                HighlightedTextView(text: note.content)
+                    .font(.body)
+            }
+
+            // 图片
+            if !note.imageData.isEmpty {
+                ImageGridView(imageData: note.imageData)
+            }
+
+            // 标签
+            if !note.tags.isEmpty {
+                tagList
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color(.systemBackground))
+        .cornerRadius(12)
+        .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+    }
+
+    private var tagList: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(note.tags) { tag in
+                    TagChip(name: tag.name)
+                        .onTapGesture { onTagTap?(tag) }
+                }
+            }
+        }
+    }
+}
+
+struct TagChip: View {
+    let name: String
+    var isSelected: Bool = false
+
+    var body: some View {
+        Text("#\(name)")
+            .font(.caption)
+            .fontWeight(.medium)
+            .foregroundColor(isSelected ? .white : .accentColor)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(
+                isSelected
+                    ? Color.accentColor
+                    : Color.accentColor.opacity(0.1)
+            )
+            .cornerRadius(12)
+    }
+}
+
+struct HighlightedTextView: View {
+    let text: String
+    private let parser = HashtagParser()
+
+    var body: some View {
+        Text(attributedString)
+    }
+
+    private var attributedString: AttributedString {
+        var attributed = AttributedString(text)
+        let ranges = parser.hashtagRanges(in: text)
+
+        for range in ranges {
+            if let attrRange = Range(range, in: attributed) {
+                attributed[attrRange].foregroundColor = .accentColor
+            }
+        }
+
+        return attributed
+    }
+}
+
+#Preview {
+    let note = Note(content: "今天读完了《原则》#读书 #灵感")
+    return NoteCard(note: note)
+        .padding()
+}

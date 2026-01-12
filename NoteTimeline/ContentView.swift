@@ -6,13 +6,15 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
     var body: some View {
-        Text("NoteTimeline")
+        TimelineView()
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: [Note.self, Tag.self], inMemory: true)
 }
