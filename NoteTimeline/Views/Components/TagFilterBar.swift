@@ -60,14 +60,14 @@ struct FilterButton: View {
                 .font(.subheadline)
                 .fontWeight(isSelected ? .semibold : .regular)
                 .foregroundColor(isSelected ? .accentColor : .secondary)
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(
                     isSelected
                         ? Color.accentColor.opacity(0.1)
                         : Color(.systemGray6)
                 )
-                .cornerRadius(16)
+                .clipShape(Capsule())
         }
         .buttonStyle(.plain)
     }

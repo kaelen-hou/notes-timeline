@@ -19,6 +19,7 @@ struct ContentView: View {
 
     @State private var selectedTab: Tab = .timeline
     @State private var showComposeSheet = false
+    @State private var isShowingDetail = false
 
     private var colorScheme: ColorScheme? {
         AppearanceMode(rawValue: appearanceMode)?.colorScheme
@@ -34,17 +35,21 @@ struct ContentView: View {
             Group {
                 switch selectedTab {
                 case .timeline:
-                    TimelineView()
+                    TimelineView(isShowingDetail: $isShowingDetail)
                 case .settings:
                     SettingsView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(.bottom, 60)
+            .padding(.bottom, isShowingDetail ? 0 : 60)
 
             // 自定义 TabBar
-            customTabBar
+            if !isShowingDetail {
+                customTabBar
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
         }
+        .animation(.easeInOut(duration: 0.25), value: isShowingDetail)
         .tint(tintColor)
         .preferredColorScheme(colorScheme)
         .sheet(isPresented: $showComposeSheet) {

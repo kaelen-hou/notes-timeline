@@ -74,14 +74,14 @@ struct TagChip: View {
             .font(.caption)
             .fontWeight(.medium)
             .foregroundColor(isSelected ? .white : .accentColor)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
             .background(
                 isSelected
                     ? Color.accentColor
                     : Color.accentColor.opacity(0.1)
             )
-            .cornerRadius(12)
+            .clipShape(Capsule())
     }
 }
 

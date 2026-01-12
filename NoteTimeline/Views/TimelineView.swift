@@ -15,6 +15,7 @@ struct TimelineView: View {
 
     @State private var selectedTag: Tag? = nil
     @State private var noteToDelete: Note? = nil
+    @Binding var isShowingDetail: Bool
 
     private var tintColor: Color {
         ThemeColor(rawValue: themeColor)?.color ?? .blue
@@ -92,7 +93,11 @@ struct TimelineView: View {
         ScrollView {
             LazyVStack(spacing: 12) {
                 ForEach(filteredNotes) { note in
-                    NavigationLink(destination: NoteDetailView(note: note)) {
+                    NavigationLink {
+                        NoteDetailView(note: note)
+                            .onAppear { isShowingDetail = true }
+                            .onDisappear { isShowingDetail = false }
+                    } label: {
                         NoteCard(note: note) { tag in
                             selectedTag = tag
                         }
@@ -124,6 +129,6 @@ struct TimelineView: View {
 }
 
 #Preview {
-    TimelineView()
+    TimelineView(isShowingDetail: .constant(false))
         .modelContainer(for: [Note.self, Tag.self], inMemory: true)
 }
