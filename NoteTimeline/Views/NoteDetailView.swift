@@ -12,6 +12,7 @@ import UIKit
 struct NoteDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @AppStorage("fontSize") private var fontSize: Double = 16
 
     let note: Note
 
@@ -29,7 +30,7 @@ struct NoteDetailView: View {
                 // 内容
                 if !note.content.isEmpty {
                     HighlightedTextView(text: note.content)
-                        .font(.body)
+                        .font(.custom("PingFangSC-Regular", size: fontSize))
                 }
 
                 // 图片浏览

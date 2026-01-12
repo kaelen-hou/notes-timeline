@@ -12,6 +12,7 @@ struct NoteCard: View {
     let note: Note
     let onTagTap: ((Tag) -> Void)?
 
+    @AppStorage("fontSize") private var fontSize: Double = 16
     private let dateFormatter = RelativeDateFormatter()
 
     init(note: Note, onTagTap: ((Tag) -> Void)? = nil) {
@@ -29,7 +30,7 @@ struct NoteCard: View {
             // 内容
             if !note.content.isEmpty {
                 HighlightedTextView(text: note.content)
-                    .font(.body)
+                    .font(.custom("PingFangSC-Regular", size: fontSize))
             }
 
             // 图片
@@ -44,9 +45,12 @@ struct NoteCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(Color(.systemBackground))
+        .background(Color(.secondarySystemBackground))
         .cornerRadius(12)
-        .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(Color(.systemGray4), lineWidth: 0.5)
+        )
     }
 
     private var tagList: some View {

@@ -72,6 +72,10 @@ struct ImagePicker: View {
             .frame(width: 80, height: 80)
             .background(Color(.systemGray6))
             .cornerRadius(8)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color(.systemGray3), lineWidth: 1)
+            )
         }
         .onChange(of: selectedItems) { _, newItems in
             Task {

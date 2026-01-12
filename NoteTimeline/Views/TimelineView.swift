@@ -11,10 +11,14 @@ import SwiftData
 struct TimelineView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Note.createdAt, order: .reverse) private var allNotes: [Note]
+    @AppStorage("themeColor") private var themeColor: String = ThemeColor.blue.rawValue
 
     @State private var selectedTag: Tag? = nil
-    @State private var showComposeSheet = false
     @State private var noteToDelete: Note? = nil
+
+    private var tintColor: Color {
+        ThemeColor(rawValue: themeColor)?.color ?? .blue
+    }
 
     private var filteredNotes: [Note] {
         if let tag = selectedTag {
@@ -25,27 +29,19 @@ struct TimelineView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottomTrailing) {
-                VStack(spacing: 0) {
-                    // 标签筛选栏
-                    TagFilterBar(selectedTag: $selectedTag)
+            VStack(spacing: 0) {
+                // 标签筛选栏
+                TagFilterBar(selectedTag: $selectedTag)
 
-                    // 时间线列表
-                    if filteredNotes.isEmpty {
-                        emptyState
-                    } else {
-                        notesList
-                    }
+                // 时间线列表
+                if filteredNotes.isEmpty {
+                    emptyState
+                } else {
+                    notesList
                 }
-
-                // 浮动添加按钮
-                floatingAddButton
             }
             .navigationTitle("笔记")
             .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $showComposeSheet) {
-                ComposeSheet()
-            }
             .alert("删除笔记", isPresented: .init(
                 get: { noteToDelete != nil },
                 set: { if !$0 { noteToDelete = nil } }
@@ -60,6 +56,19 @@ struct TimelineView: View {
                 Text("确定要删除这条笔记吗？")
             }
         }
+        .overlay(alignment: .top) {
+            LinearGradient(
+                colors: [
+                    tintColor.opacity(0.3),
+                    tintColor.opacity(0)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .frame(height: 120)
+            .ignoresSafeArea(edges: .top)
+            .allowsHitTesting(false)
+        }
     }
 
     private var emptyState: some View {
@@ -69,10 +78,10 @@ struct TimelineView: View {
                 .font(.system(size: 60))
                 .foregroundColor(.secondary.opacity(0.5))
             Text("还没有笔记")
-                .font(.title3)
+                .font(.custom("PingFangSC-Medium", size: 20))
                 .foregroundColor(.secondary)
-            Text("点击右下角按钮开始记录")
-                .font(.subheadline)
+            Text("点击下方按钮开始记录")
+                .font(.custom("PingFangSC-Regular", size: 15))
                 .foregroundColor(.secondary.opacity(0.8))
             Spacer()
         }
@@ -101,23 +110,6 @@ struct TimelineView: View {
             .padding()
         }
         .background(Color(.systemGroupedBackground))
-    }
-
-    private var floatingAddButton: some View {
-        Button {
-            showComposeSheet = true
-        } label: {
-            Image(systemName: "plus")
-                .font(.title2)
-                .fontWeight(.semibold)
-                .foregroundColor(.white)
-                .frame(width: 56, height: 56)
-                .background(Color.accentColor)
-                .clipShape(Circle())
-                .shadow(color: .accentColor.opacity(0.3), radius: 8, x: 0, y: 4)
-        }
-        .padding(.trailing, 20)
-        .padding(.bottom, 20)
     }
 
     private func deleteNote(_ note: Note) {

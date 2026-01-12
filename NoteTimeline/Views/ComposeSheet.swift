@@ -11,6 +11,7 @@ import SwiftData
 struct ComposeSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @AppStorage("themeColor") private var themeColor: String = ThemeColor.blue.rawValue
 
     @Query(sort: \Tag.name) private var existingTags: [Tag]
 
@@ -21,6 +22,10 @@ struct ComposeSheet: View {
     @State private var newTagName: String = ""
 
     private let hashtagParser = HashtagParser()
+
+    private var tintColor: Color {
+        ThemeColor(rawValue: themeColor)?.color ?? .blue
+    }
 
     var body: some View {
         NavigationStack {
@@ -101,7 +106,7 @@ struct ComposeSheet: View {
                     } label: {
                         Image(systemName: "plus.circle")
                             .font(.title3)
-                            .foregroundColor(.accentColor)
+                            .foregroundColor(tintColor)
                     }
                 }
             }
